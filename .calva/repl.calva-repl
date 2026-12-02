@@ -1,0 +1,216 @@
+; This is the Calva REPL Window.
+; It's just a file, really, with some special treatment from Calva.
+; Use it as a REPL input prompt if you like. (When the REPL is connected.)
+; TIPS: The keyboard shortcut `ctrl+alt+o r` shows and focuses this window
+; Please see https://calva.io/repl-window/ for more info.
+; Happy coding! ♥️
+
+; TIPS: As with any Clojure file when the REPL is connected:
+; - `alt+enter` evaluates the current top level form.
+; - `ctrl+enter` evaluates the current form.
+; Special for this file:
+; - `alt+up` and `alt+down` traverse up and down the REPL command history
+;    when the cursor is after the last contents at the prompt
+; 
+; See also the Calva Inspector: https://calva.io/inspector/
+
+(when-let [requires (resolve 'clojure.main/repl-requires)] (clojure.core/apply clojure.core/require @requires))
+clj꞉user꞉> 
+(ns day1
+  (:require
+   [clojure.string :as str]))
+clj꞉day1꞉> 
+(as-> (slurp "input.txt") input
+  (str/split "\n" input)
+  (frequencies input)
+  (keys input)
+  (take 3 input))
+clj꞉day1꞉> 
+input
+clj꞉day1꞉> 
+keys
+clj꞉day1꞉> 
+(-> (slurp "./input.txt")
+    (str/split "\n")
+    frequencies
+    keys)
+clj꞉day1꞉> 
+(slurp "./input.txt")
+clj꞉day1꞉> 
+(str/split "\n")
+clj꞉day1꞉> 
+(-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt")
+    (str/split "\n")
+    frequencies
+    keys)
+clj꞉day1꞉> 
+(-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt")
+    (str/split #"\n")
+    frequencies
+    keys)
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (keys input)
+  (take 3 input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (sorted-map-by input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (into (sorted-map) input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (into (sorted-map >) input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (into (sorted-map-by >) input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (into (sorted-map-by >) input)
+  (keys input)
+  (take 3 input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (into (sorted-map) input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (into (sorted-map-by >) input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (into (sorted-map-by (fn [k1 k2] (compare (k1 input) (k2 input)))) input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  vec
+  (sort-by input >)
+  (take 3 input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  mapv
+  (sort-by input >)
+  (take 3 input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  vec)
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  vec
+  (sort-by input >))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+ 	(sort-by input >)
+  (take 3 input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+ 	(sort-by input >))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (sort-by val > input)
+  (take 3 input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (sort-by val > input)
+  keys
+  (take 3 input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (sort-by val > input)
+  (mapv first input)
+  (take 3 input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (sort-by val > input))
+clj꞉day1꞉> 
+(as-> (slurp "/Users/gustavo.paes/dev/nu/adventofcode-2026/day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (sort-by val > input)
+  (mapv first input)
+  (take 3 input))
+clj꞉day1꞉> 
+(System/getProperties "user.dir")
+clj꞉day1꞉> 
+(System/getProperty "user.dir")
+clj꞉day1꞉> 
+(as-> (slurp "day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (sort-by val > input)
+  (mapv first input)
+  (take 3 input))
+clj꞉day1꞉> 
+(as-> (slurp "day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (sort-by val > input)
+  (mapv first input)
+  (take 3 input))
+clj꞉day1꞉> 
+(as-> (slurp "day1/input.txt") input
+  (str/split input #"\n")
+  (frequencies input)
+  (sort-by val > input)
+  (mapv first input)
+  (take 3 input))
+clj꞉day1꞉> 
+(->> (str/split (slurp "day1/input.txt") #"\n")
+     frequencies
+     (sort-by val >)
+     (mapv first)
+     (take 3)
+     (mapv parse-long)
+     (apply *))
+clj꞉day1꞉> 
+(->> (str/split (slurp "day1/input.txt") #"\n")
+     frequencies
+     (sort-by val >)
+     (take 3)
+     (mapv first)
+     (mapv parse-long)
+     (apply *))
+clj꞉day1꞉> 
