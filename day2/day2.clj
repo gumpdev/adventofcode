@@ -14,7 +14,7 @@
   [pattern to]
   (distance pattern (first pattern) to))
 
-(defn run
+(defn solve
   [pattern program]
   (let [first-waypoint (get program 0)
         program-length (count program)]
@@ -28,7 +28,24 @@
           (recur (inc curr)
                  (+ total-distance waypoint-distance)))))))
 
+(defn- order-for-max-distance
+  [pattern]
+  (-> (str/split pattern #"")
+      reverse
+      drop-last
+      (conj (str (first pattern)))
+      vec))
+
+(defn- sort-by-max-distance
+  [pattern program]
+  (let [order (order-for-max-distance pattern)]
+    (->> (sort-by (fn [x] (.indexOf order x)) < program)
+         (apply str))))
+
 (def input (str/split (slurp "day2/input.txt") #""))
 
 ;; Part 1
-(run "roygbv" input) ; 3397
+(solve "roygbv" input) ; 3397
+
+;; Part 2
+(solve "roygbv" (sort-by-max-distance "roygbv" input)) ; 5515
